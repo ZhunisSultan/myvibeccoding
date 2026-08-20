@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f0f2f5;
+    }
+
+    .calculator {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 360px;
+    }
+
+    h1 {
+      margin: 0 0 1.5rem;
+      font-size: 1.5rem;
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #4a90d9;
+      box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.2);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
+      flex: 1;
+      min-width: 90px;
+      padding: 0.65rem 1rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-add {
+      background: #4a90d9;
+      color: #fff;
+    }
+
+    .btn-add:hover {
+      background: #3a7bc8;
+    }
+
+    .btn-multiply {
+      background: #5cb85c;
+      color: #fff;
+    }
+
+    .btn-multiply:hover {
+      background: #4cae4c;
+    }
+
+    .btn-clear {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-clear:hover {
+      background: #d0d0d0;
+    }
+
+    .result {
+      min-height: 2.5rem;
+      padding: 0.75rem;
+      background: #f8f9fa;
+      border-radius: 6px;
+      border: 1px solid #e0e0e0;
+      font-size: 1.1rem;
+      color: #333;
+      word-break: break-word;
+    }
+
+    .result.error {
+      color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h1>Калькулятор</h1>
+
+    <label for="num1">Число 1</label>
+    <input type="text" id="num1" inputmode="decimal" autocomplete="off">
+
+    <label for="num2">Число 2</label>
+    <input type="text" id="num2" inputmode="decimal" autocomplete="off">
+
+    <div class="buttons">
+      <button type="button" class="btn-add" id="btnAdd">Сложить</button>
+      <button type="button" class="btn-multiply" id="btnMultiply">Умножить</button>
+      <button type="button" class="btn-clear" id="btnClear">Очистить</button>
+    </div>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const num1Input = document.getElementById('num1');
+    const num2Input = document.getElementById('num2');
+    const resultEl = document.getElementById('result');
+    const btnAdd = document.getElementById('btnAdd');
+    const btnMultiply = document.getElementById('btnMultiply');
+    const btnClear = document.getElementById('btnClear');
+
+    function parseNumber(value) {
+      const trimmed = value.trim();
+      if (trimmed === '') return NaN;
+      const num = Number(trimmed);
+      return Number.isFinite(num) ? num : NaN;
+    }
+
+    function calculate(operation) {
+      const a = parseNumber(num1Input.value);
+      const b = parseNumber(num2Input.value);
+
+      if (Number.isNaN(a) || Number.isNaN(b)) {
+        resultEl.textContent = 'Введите два числа';
+        resultEl.classList.add('error');
+        return;
+      }
+
+      resultEl.classList.remove('error');
+      const result = operation === 'add' ? a + b : a * b;
+      resultEl.textContent = result;
+    }
+
+    btnAdd.addEventListener('click', () => calculate('add'));
+    btnMultiply.addEventListener('click', () => calculate('multiply'));
+
+    btnClear.addEventListener('click', () => {
+      num1Input.value = '';
+      num2Input.value = '';
+      resultEl.textContent = '';
+      resultEl.classList.remove('error');
+    });
+  </script>
+</body>
+</html>
